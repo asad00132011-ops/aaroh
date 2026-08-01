@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Royalty dApp - Dashboard</title>
+  <meta name="description" content="View all minted tracks, royalty events, and session logs.">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js" type="application/javascript"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">Music Royalty dApp</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="mint.html">Mint Track</a>
+      <a href="simulate.html">Simulate Streams</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+    </div>
+    <div class="wallet-status">
+      <button id="connectWalletBtn" class="btn primary">Connect MetaMask</button>
+      <span id="walletAddressDisplay" class="hidden">
+        <span class="dot green"></span> <span id="addressText"></span>
+      </span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h2>Dashboard & Logs</h2>
+    
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 2rem;">
+      <div class="left-col" style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <div class="card" style="padding: 1.5rem; overflow-x: auto;">
+          <h3>Minted Tracks</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Owner Address</th>
+                <th>Original Track ID</th>
+                <th>Split %</th>
+              </tr>
+            </thead>
+            <tbody id="trackTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="padding: 1.5rem; overflow-x: auto;">
+          <h3>Royalty Events Feed</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Track ID</th>
+                <th>Recipient</th>
+                <th>Amount</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="eventTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="right-col">
+        <div class="card" style="padding: 1.5rem; height: 100%;">
+          <h3>Session Activity Log</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time actions in current session.</p>
+          <div id="activityLog" class="log-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
